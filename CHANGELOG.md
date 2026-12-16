@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to this mod are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the mod uses [Semantic Versioning](https://semver.org/).
+
+## [1.1.1] - 2026-12-16
+
+### Changed
+- New icon, in the shared look of the Sokenzane mods (3D render on a hazard-striped plinth, with the (S) stamp).
+- The README links to the [Sokenzane Mods Dev Menu](https://thunderstore.io/c/repo/p/Sokenzane/Sokenzane_Mods_Dev_Menu/), now released (it was called Dev Hub).
+
+No gameplay change.
+
+## [1.1.0] - 2026-12-15
+
+### Notes
+
+- AI disclosure added to the README and to the assembly metadata, as Thunderstore asks. The README no longer links to Dev Hub, which is not released yet.
+
+### Added
+- Public `CursedValuables.CursedApi` (`IsEnabled()`, `CursedCount()`, `IsCursed(GameObject)`) so other mods can react to curses without a hard dependency. Taxman Contracts uses it for its Cursed Cargo contract.
+- Dev menu listed in the optional Sokenzane Dev Hub (public `DevHubEntry` class).
+
+### Changed
+- `DevMenuKey` is picked from a list, shown as a selector in REPOConfig (default still F10).
+
+## [1.0.0] - 2026-12-15
+
+### Added
+- About one valuable in twenty is cursed on each level and is worth two to three times its price.
+- Four curses, active while the valuable is carried: Beacon (calls monsters), Anchor (grows heavier), Whisper (the carrier whispers through text-to-speech, monsters hear it) and Fragile (loses value, never below 25% from the curse alone).
+- Faint purple aura around cursed valuables, visible from up close, and an on-screen hint naming the curse while you hold one.
+- Host-only rules: players without the mod play normally.
+- Configuration for every curse, the chance, the bounds per level and the price multiplier.
+- Developer / test menu (off by default, host only, F10): curse or uncurse the held valuable, roll the level's curses again, whisper on demand, bright auras, live list of cursed valuables.
