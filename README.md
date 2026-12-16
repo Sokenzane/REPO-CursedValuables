@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/Sokenzane/REPO-CursedValuables/main/icon.png" alt="" width="128" align="right">
+
 # Cursed Valuables
 
 Some loot should have stayed where you found it. On every level, about **one valuable in twenty is cursed**. It is worth **two to three times its normal price**, but while someone carries it, its curse is active. Do you take the risk?
@@ -64,6 +66,8 @@ Use a mod manager (r2modman, Thunderstore Mod Manager), or copy `CursedValuables
 This mod was made with the help of generative AI. The code, the icon and this README were made with **Claude**, Anthropic's AI model, following Sokenzane's ideas and direction. Sokenzane designed the mod and decides what goes into each release.
 
 ## Source and license
+
+Download on Thunderstore: https://thunderstore.io/c/repo/p/Sokenzane/CursedValuables/
 
 Source code: https://github.com/Sokenzane/REPO-CursedValuables
 
