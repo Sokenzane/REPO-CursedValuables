@@ -17,6 +17,7 @@ namespace CursedValuables
         {
             Instance = this;
             Log = Logger;
+            Lang.Bind(Config, "1. General");
             ModConfig.Bind(Config);
 
             // The mod currently needs no patch: it only reads game state and calls the game's own
@@ -40,6 +41,6 @@ namespace CursedValuables
     {
         public const string Guid = "Sokenzane.CursedValuables";
         public const string Name = "Cursed Valuables";
-        public const string Version = "1.1.1";
+        public const string Version = "1.2.0";
     }
 }

@@ -3,8 +3,8 @@ using UnityEngine;
 namespace CursedValuables
 {
     /// <summary>
-    /// Small read-only API for other mods (Taxman Contracts uses it through reflection, so neither
-    /// mod needs the other). Answers are only meaningful on the host, where the curses are rolled.
+    /// Small API for other mods (Taxman Contracts and Safe Cracking use it through reflection, so no
+    /// mod needs another). Answers are only meaningful on the host, where the curses are rolled.
     /// Keep the member names and signatures stable.
     /// </summary>
     public static class CursedApi
@@ -32,6 +32,18 @@ namespace CursedValuables
             if (cm == null || valuable == null) return false;
             var v = valuable.GetComponent<ValuableObject>();
             return v != null && cm.ApiIsCursed(v);
+        }
+    
+        /// <summary>
+        /// Host only, during a level: curses this valuable with a random curse that fits it (same value
+        /// rules as a normal curse). Returns true if it is cursed afterwards. Added in 1.2.0.
+        /// </summary>
+        public static bool Curse(GameObject valuable)
+        {
+            var cm = CurseManager.Instance;
+            if (cm == null || valuable == null) return false;
+            var v = valuable.GetComponent<ValuableObject>();
+            return v != null && cm.ApiCurse(v);
         }
     }
 }
