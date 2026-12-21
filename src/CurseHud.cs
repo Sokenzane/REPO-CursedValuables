@@ -20,8 +20,9 @@ namespace CursedValuables
             if (!cm.TryGetHeldCurse(out var curse)) return;
 
             Build();
-            string text = $"<b><color=#B46BFF>CURSED</color></b>  {CurseTexts.Title(curse)}: {CurseTexts.Effect(curse)}";
-            string plain = $"CURSED  {CurseTexts.Title(curse)}: {CurseTexts.Effect(curse)}";
+            string cursed = Lang.T("CURSED", "MAUDIT");
+            string text = $"<b><color=#B46BFF>{cursed}</color></b>  {CurseTexts.Title(curse)}: {CurseTexts.Effect(curse)}";
+            string plain = $"{cursed}  {CurseTexts.Title(curse)}: {CurseTexts.Effect(curse)}";
             float s = Screen.height / 1080f;
             var r = new Rect(0f, Screen.height * 0.80f, Screen.width, 40f * s);
             GUI.Label(new Rect(r.x + 1.5f, r.y + 1.5f, r.width, r.height), plain, _shadow);

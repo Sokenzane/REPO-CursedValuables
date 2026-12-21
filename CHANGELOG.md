@@ -3,6 +3,15 @@
 All notable changes to this mod are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the mod uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-21
+
+### Added
+- French translation. New `Language` setting (Auto, English, French) in "1. General": Auto follows the game's language. Local to each player and applied right away. Whispers are spoken in the host's language.
+- In French, the option names in REPOConfig and the option descriptions in the config file are translated too.
+- `CursedApi.Curse(GameObject)` for other mods: the host can curse a given valuable with a random curse that fits it. Safe Cracking uses it so a safe can hold a cursed valuable.
+
+No change for players who don't use another mod that calls it.
+
 ## [1.1.1] - 2026-12-16
 
 ### Changed

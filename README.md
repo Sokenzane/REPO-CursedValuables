@@ -25,6 +25,10 @@ A cursed valuable gives off a **faint, flickering purple aura**. You only see it
 
 The aura and the hint need the mod on your side. Without it, a cursed valuable looks like any other one; only its price gives it away.
 
+## Language
+
+The mod's texts come in English and French. Set `Language` in the "1. General" section of the config (or in REPOConfig): `Auto`, the default, follows the game's own language setting; `English` and `French` force one. It only changes your screen, so each player can pick their own, and it applies right away. In French, the option names in REPOConfig and the descriptions in the config file (what r2modman shows) are translated too; the keys in the file stay the same, so your settings carry over. The whispers are spoken in the host's language.
+
 ## Configuration
 
 All settings live in `BepInEx/config/Sokenzane.CursedValuables.cfg`. With [REPOConfig](https://thunderstore.io/c/repo/p/REPOModding/REPOConfig/) installed you can change them from the in-game menu.
@@ -56,7 +60,8 @@ Keys are picked from a list (F1-F12, Insert, Home, numpad...), so REPOConfig sho
 - No Harmony patch: the mod only reads game state and calls the game's own methods, so it stacks with other mods.
 - Works with custom valuables from other mods (anything the game treats as a valuable).
 - Plays well with [Taxman Contracts](https://thunderstore.io/c/repo/p/Sokenzane/TaxmanContracts/): a cursed valuable can be the Intact Delivery target, which makes Fragile a very bad day. With both mods, the Taxman can also offer the **Cursed Cargo** contract: extract a cursed valuable for a bonus.
-- Other mods can ask which valuables are cursed through the public `CursedValuables.CursedApi` class (`IsEnabled()`, `CursedCount()`, `IsCursed(GameObject)`), with no hard dependency.
+- Other mods can ask which valuables are cursed through the public `CursedValuables.CursedApi` class (`IsEnabled()`, `CursedCount()`, `IsCursed(GameObject)`), and the host can curse a given valuable with `Curse(GameObject)`, with no hard dependency.
+- Plays well with Safe Cracking: a cracked safe can hold a cursed valuable.
 - Custom network event 158 (tagged), used only to show auras on modded clients.
 
 ## Installation

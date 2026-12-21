@@ -404,17 +404,19 @@ namespace CursedValuables
 
         internal static void Whisper(PlayerAvatar holder, Vector3 at)
         {
-            string line = CurseTexts.WhisperLines[UnityEngine.Random.Range(0, CurseTexts.WhisperLines.Length)];
+            var lines = CurseTexts.WhisperLines;
+            string line = lines[UnityEngine.Random.Range(0, lines.Length)];
+            string speech = Lang.SpeechLocale;
             try
             {
                 if (SemiFunc.IsMultiplayer())
                 {
                     // The game accepts this chat RPC from the master client for any player.
-                    holder.photonView.RPC("ChatMessageSendRPC", RpcTarget.All, line, true, "en-US");
+                    holder.photonView.RPC("ChatMessageSendRPC", RpcTarget.All, line, true, speech);
                 }
                 else if (holder.voiceChat != null && holder.voiceChat.ttsVoice != null)
                 {
-                    holder.ChatMessageSpeak(line, true, "en-US");
+                    holder.ChatMessageSpeak(line, true, speech);
                 }
                 else
                 {
@@ -574,6 +576,20 @@ namespace CursedValuables
             return n;
         }
 
+        /// <summary>API: curse this valuable with a random fitting curse (host, during a level). False if it can't be.</summary>
+        internal bool ApiCurse(ValuableObject v)
+        {
+            if (v == null || !IsHost() || !_sessionStarted || !ModConfig.Enabled.Value) return false;
+            if (_cursed.ContainsKey(v.GetInstanceID())) return true;
+            if (v.GetComponent<EnemyValuable>() != null || v.dollarValueOriginal < 1f) return false;
+            var options = CursesFor(v);
+            if (options.Count == 0) return false;
+            var c = Curse(v, options[UnityEngine.Random.Range(0, options.Count)]);
+            Plugin.Log.LogInfo($"Cursed by another mod: {CleanName(v.name)} ({c.Curse}, ${c.BaseValue:0} -> ${c.CursedValue:0}).");
+            Publish();
+            return true;
+        }
+
         internal bool ApiIsCursed(ValuableObject v) => _sessionStarted && _cursed.ContainsKey(v.GetInstanceID());
 
         // =====================================================================
@@ -592,24 +608,25 @@ namespace CursedValuables
         internal string DevCurseHeld(CurseType curse)
         {
             var v = HeldByHost();
-            if (v == null) return "Hold a valuable first.";
-            if (v.GetComponent<EnemyValuable>() != null) return "Monster orbs cannot be cursed.";
+            if (v == null) return Lang.T("Hold a valuable first.", "Prends d'abord un objet de valeur.");
+            if (v.GetComponent<EnemyValuable>() != null) return Lang.T("Monster orbs cannot be cursed.", "Les orbes de monstre ne peuvent pas être maudits.");
             if (curse == CurseType.Fragile && !CursesFor(v).Contains(CurseType.Fragile))
-                return "This valuable cannot break, so it cannot be Fragile.";
+                return Lang.T("This valuable cannot break, so it cannot be Fragile.", "Cet objet est incassable, il ne peut pas être Fragile.");
             bool already = _cursed.ContainsKey(v.GetInstanceID());
             var c = Curse(v, curse);
             Publish();
-            return already ? $"{CleanName(v.name)} is now {curse}." : $"Cursed {CleanName(v.name)}: {curse}, ${c.BaseValue:0} -> ${c.CursedValue:0}.";
+            string cn = CurseTexts.Title(curse);
+            return already ? Lang.T($"{CleanName(v.name)} is now {cn}.", $"{CleanName(v.name)} est maintenant {cn}.") : Lang.T($"Cursed {CleanName(v.name)}: {cn}, ${c.BaseValue:0} -> ${c.CursedValue:0}.", $"{CleanName(v.name)} maudit : {cn}, ${c.BaseValue:0} -> ${c.CursedValue:0}.");
         }
 
         internal string DevUncurseHeld()
         {
             var v = HeldByHost();
-            if (v == null) return "Hold a valuable first.";
-            if (!_cursed.TryGetValue(v.GetInstanceID(), out var c)) return "This valuable is not cursed.";
+            if (v == null) return Lang.T("Hold a valuable first.", "Prends d'abord un objet de valeur.");
+            if (!_cursed.TryGetValue(v.GetInstanceID(), out var c)) return Lang.T("This valuable is not cursed.", "Cet objet n'est pas maudit.");
             Uncurse(c);
             Publish();
-            return $"Curse lifted, back to ${c.BaseValue:0}.";
+            return Lang.T($"Curse lifted, back to ${c.BaseValue:0}.", $"Malédiction levée, retour à ${c.BaseValue:0}.");
         }
 
         internal string DevReroll()
@@ -617,15 +634,15 @@ namespace CursedValuables
             foreach (var c in _cursed.Values.ToList()) Uncurse(c);
             _cursed.Clear();
             RollCurses();
-            return $"Rolled again: {_cursed.Count} cursed valuable(s).";
+            return Lang.T($"Rolled again: {_cursed.Count} cursed valuable(s).", $"Nouveau tirage : {_cursed.Count} objet(s) maudit(s).");
         }
 
         internal string DevWhisperNow()
         {
             var me = SemiFunc.PlayerAvatarLocal();
-            if (me == null) return "No local player.";
+            if (me == null) return Lang.T("No local player.", "Pas de joueur local.");
             Whisper(me, me.transform.position);
-            return "Whispered.";
+            return Lang.T("Whispered.", "Murmure envoyé.");
         }
 
         internal IEnumerable<string> DevDebugLines()
@@ -635,9 +652,9 @@ namespace CursedValuables
             {
                 if (c.Obj == null) continue;
                 int meters = cam != null ? Mathf.RoundToInt(Vector3.Distance(cam.transform.position, c.Obj.transform.position)) : 0;
-                string state = c.WasHeld ? "HELD" : "";
-                if (c.Curse == CurseType.Anchor && c.AnchorFactor > 1.01f) state += $" x{c.AnchorFactor:0.0} weight";
-                yield return $"{CleanName(c.Obj.name)}  [{c.Curse}]  ${c.Obj.dollarValueCurrent:0}/{c.Obj.dollarValueOriginal:0} (was ${c.BaseValue:0})  {meters} m  {state}";
+                string state = c.WasHeld ? Lang.T("HELD", "TENU") : "";
+                if (c.Curse == CurseType.Anchor && c.AnchorFactor > 1.01f) state += Lang.T($" x{c.AnchorFactor:0.0} weight", $" poids x{c.AnchorFactor:0.0}");
+                yield return $"{CleanName(c.Obj.name)}  [{CurseTexts.Title(c.Curse)}]  ${c.Obj.dollarValueCurrent:0}/{c.Obj.dollarValueOriginal:0} ({Lang.T("was", "avant")} ${c.BaseValue:0})  {meters} m  {state}";
             }
         }
     }

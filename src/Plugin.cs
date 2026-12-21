@@ -17,7 +17,9 @@ namespace CursedValuables
         {
             Instance = this;
             Log = Logger;
+            Lang.Bind(Config, "1. General");
             ModConfig.Bind(Config);
+            Lang.LocalizeConfig(Config);
 
             // The mod currently needs no patch: it only reads game state and calls the game's own
             // networked methods. The Harmony instance is kept so future hooks share one owner id.
@@ -40,6 +42,6 @@ namespace CursedValuables
     {
         public const string Guid = "Sokenzane.CursedValuables";
         public const string Name = "Cursed Valuables";
-        public const string Version = "1.1.1";
+        public const string Version = "1.2.0";
     }
 }
