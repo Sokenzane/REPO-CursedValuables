@@ -25,15 +25,18 @@ A cursed valuable gives off a **faint, flickering purple aura**. You only see it
 
 The aura and the hint need the mod on your side. Without it, a cursed valuable looks like any other one; only its price gives it away.
 
-## Language
+## Installation
 
-The mod's texts come in English and French. Set `Language` in the "1. General" section of the config (or in REPOConfig): `Auto`, the default, follows the game's own language setting; `English` and `French` force one. It only changes your screen, so each player can pick their own, and it applies right away. In French, the option names in REPOConfig and the descriptions in the config file (what r2modman shows) are translated too; the keys in the file stay the same, so your settings carry over. The whispers are spoken in the host's language.
+Use a mod manager (r2modman, Thunderstore Mod Manager): it also installs BepInEx. By hand, copy `CursedValuables.dll` into `BepInEx/plugins/`.
 
 ## Configuration
 
 All settings live in `BepInEx/config/Sokenzane.CursedValuables.cfg`. With [REPOConfig](https://thunderstore.io/c/repo/p/REPOModding/REPOConfig/) installed you can change them from the in-game menu.
 
 Curse rules are read **from the host**. Visual settings are personal.
+
+<details>
+<summary>All settings</summary>
 
 | Section | Setting | Default | What it does |
 |---|---|---|---|
@@ -55,7 +58,21 @@ Curse rules are read **from the host**. Visual settings are personal.
 
 Keys are picked from a list (F1-F12, Insert, Home, numpad...), so REPOConfig shows them as a selector. Works with the optional [Sokenzane Mods Dev Menu](https://thunderstore.io/c/repo/p/Sokenzane/Sokenzane_Mods_Dev_Menu/): press **F9** to list the dev menus of every installed Sokenzane mod and switch between them.
 
+</details>
+
+<details>
+<summary>Language: English and French</summary>
+
+The mod's texts come in English and French. Set `Language` in the "1. General" section of the config (or in REPOConfig): `Auto`, the default, follows the game's own language setting; `English` and `French` force one. It only changes your screen, so each player can pick their own, and it applies right away. In French, the option names in REPOConfig and the descriptions in the config file (what r2modman shows) are translated too; the keys in the file stay the same, so your settings carry over. The whispers are spoken in the host's language.
+
+</details>
+
 ## Compatibility
+
+No Harmony patch, so it stacks with other mods. Works with custom valuables, Taxman Contracts and Safe Cracking.
+
+<details>
+<summary>Compatibility details and API for other mods</summary>
 
 - No Harmony patch: the mod only reads game state and calls the game's own methods, so it stacks with other mods.
 - Works with custom valuables from other mods (anything the game treats as a valuable).
@@ -64,9 +81,7 @@ Keys are picked from a list (F1-F12, Insert, Home, numpad...), so REPOConfig sho
 - Plays well with Safe Cracking: a cracked safe can hold a cursed valuable.
 - Custom network event 158 (tagged), used only to show auras on modded clients.
 
-## Installation
-
-Use a mod manager (r2modman, Thunderstore Mod Manager), or copy `CursedValuables.dll` into `BepInEx/plugins/`.
+</details>
 
 ## AI disclosure
 
