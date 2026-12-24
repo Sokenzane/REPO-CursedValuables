@@ -3,6 +3,11 @@
 All notable changes to this mod are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the mod uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.3] - 2026-12-24
+
+### Changed
+- New on-screen text while you hold a cursed valuable: the game's own font, the curse in purple and its effect below.
+
 ## [1.2.2] - 2026-12-23
 
 ### Changed

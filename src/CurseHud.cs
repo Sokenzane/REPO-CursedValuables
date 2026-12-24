@@ -2,42 +2,43 @@ using UnityEngine;
 
 namespace CursedValuables
 {
-    /// <summary>A small line at the bottom of the screen while you hold a cursed valuable. IMGUI, local only.</summary>
+    /// <summary>Two short lines low on the screen while you hold a cursed valuable. Local only.</summary>
     internal sealed class CurseHud : MonoBehaviour
     {
-        private GUIStyle _style;
-        private GUIStyle _shadow;
-        private int _builtFor = -1;
+        private static readonly Color Purple = new Color32(199, 146, 255, 255);
 
-        private void OnGUI()
+        private readonly Hud _hud = new Hud();
+        private string _shown;
+        private float _shownAt;
+
+        private void LateUpdate()
         {
-            if (Event.current.type != EventType.Repaint) return;
-            if (!ModConfig.RevealCurseWhenHeld.Value) return;
-            var cm = CurseManager.Instance;
-            if (cm == null || !CurseManager.InLevel()) return;
-            if (GameDirector.instance.currentState != GameDirector.gameState.Main) return;
-            if (MenuManager.instance != null && MenuManager.instance.currentMenuPage != null) return;
-            if (!cm.TryGetHeldCurse(out var curse)) return;
+            if (!TryGetCurse(out var curse))
+            {
+                _shown = null;
+                _hud.Hide();
+                return;
+            }
 
-            Build();
-            string cursed = Lang.T("CURSED", "MAUDIT");
-            string text = $"<b><color=#B46BFF>{cursed}</color></b>  {CurseTexts.Title(curse)}: {CurseTexts.Effect(curse)}";
-            string plain = $"{cursed}  {CurseTexts.Title(curse)}: {CurseTexts.Effect(curse)}";
-            float s = Screen.height / 1080f;
-            var r = new Rect(0f, Screen.height * 0.80f, Screen.width, 40f * s);
-            GUI.Label(new Rect(r.x + 1.5f, r.y + 1.5f, r.width, r.height), plain, _shadow);
-            GUI.Label(r, text, _style);
+            string title = Lang.T("Cursed: ", "Maudit : ") + CurseTexts.Title(curse);
+            if (_shown == null) _shownAt = Time.unscaledTime;
+            _shown = title;
+            _hud.Begin(transform);
+            _hud.Text(title, 0f, -300f, Hud.Main, Purple, Hud.Side.Center, 1f + 0.18f * Hud.Pop(_shownAt));
+            string effect = CurseTexts.Effect(curse);
+            if (effect.Length > 0) effect = char.ToUpperInvariant(effect[0]) + effect.Substring(1);
+            _hud.Text(effect, 0f, -328f, Hud.Small, Hud.Ink);
+            _hud.End();
         }
 
-        private void Build()
+        private static bool TryGetCurse(out CurseType curse)
         {
-            if (_style != null && _builtFor == Screen.height) return;
-            _builtFor = Screen.height;
-            float s = Screen.height / 1080f;
-            _style = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(20 * s), alignment = TextAnchor.MiddleCenter, richText = true, wordWrap = false };
-            _style.normal.textColor = new Color(0.92f, 0.86f, 1f);
-            _shadow = new GUIStyle(_style) { richText = false };
-            _shadow.normal.textColor = new Color(0f, 0f, 0f, 0.85f);
+            curse = default;
+            if (!ModConfig.RevealCurseWhenHeld.Value) return false;
+            var cm = CurseManager.Instance;
+            if (cm == null || !CurseManager.InLevel()) return false;
+            if (GameDirector.instance == null || GameDirector.instance.currentState != GameDirector.gameState.Main) return false;
+            return !Hud.MenuOpen && cm.TryGetHeldCurse(out curse);
         }
     }
 }
