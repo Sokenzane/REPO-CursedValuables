@@ -11,7 +11,7 @@ CursedValuables/
 │   ├── CurseManager.cs  Host rules (roll, value, curse effects), client view, auras
 │   ├── Net.cs           Photon custom event (host -> clients list of cursed valuables)
 │   ├── CurseAura.cs     Faint purple light following a cursed valuable
-│   ├── CurseHud.cs      "CURSED: ..." line while holding one
+│   ├── CurseHud.cs      the curse and its effect while holding one
 │   └── DevMenu.cs       Keyboard-driven dev / test menu (host only, off by default)
 ├── scripts/             build.ps1 (build + install to r2modman), package.ps1 (Thunderstore zip)
 ├── assets/icon.png      256x256 Thunderstore icon (copy also at the root for packaging)

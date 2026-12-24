@@ -42,6 +42,6 @@ namespace CursedValuables
     {
         public const string Guid = "Sokenzane.CursedValuables";
         public const string Name = "Cursed Valuables";
-        public const string Version = "1.2.2";
+        public const string Version = "1.2.3";
     }
 }
