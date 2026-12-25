@@ -1,6 +1,6 @@
 {
   "name": "CursedValuables",
-  "version_number": "1.2.4",
+  "version_number": "1.2.5",
   "website_url": "https://github.com/Sokenzane/REPO-CursedValuables",
   "description": "Adds cursed loot worth up to three times the price. Carry it, and it may call the monsters to you. Only the host needs the mod.",
   "dependencies": [

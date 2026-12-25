@@ -58,7 +58,7 @@ Curse rules are read **from the host**. Visual settings are personal.
 | Developer | `DevMenuEnabled` | `false` | Test menu for the host. Leave it off in normal games. |
 | Developer | `DevMenuKey` | `F10` | Key that opens the test menu. |
 
-Keys are picked from a list (F1-F12, Insert, Home, numpad...), so REPOConfig shows them as a selector. Works with the optional [Sokenzane Mods Dev Menu](https://thunderstore.io/c/repo/p/Sokenzane/Sokenzane_Mods_Dev_Menu/): press **F9** to list the dev menus of every installed Sokenzane mod and switch between them.
+Keys are picked from a list (F1-F12, Insert, Home, numpad...), so REPOConfig shows them as a selector. With the optional [Sokenzane Mods Dev Menu](https://thunderstore.io/c/repo/p/Sokenzane/Sokenzane_Mods_Dev_Menu/) 1.8.0 or later, the same commands are in its **F9** menu, next to those of the other Sokenzane mods.
 
 </details>
 
