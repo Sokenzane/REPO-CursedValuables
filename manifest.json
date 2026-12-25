@@ -1,8 +1,8 @@
 {
   "name": "CursedValuables",
-  "version_number": "1.2.3",
+  "version_number": "1.2.4",
   "website_url": "https://github.com/Sokenzane/REPO-CursedValuables",
-  "description": "About 1 in 20 valuables is cursed: worth 2-3x more, but it calls monsters, gets heavier, whispers, or loses value while carried. A faint purple aura gives it away. Only the host needs it.",
+  "description": "Adds cursed loot worth up to three times the price. Carry it, and it may call the monsters to you. Only the host needs the mod.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2100"
   ]
