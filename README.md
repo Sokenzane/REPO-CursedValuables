@@ -4,7 +4,9 @@
 
 # Cursed Valuables
 
-Some loot should have stayed where you found it. On every level, about **one valuable in twenty is cursed**. It is worth **two to three times its normal price**, but while someone carries it, its curse is active. Do you take the risk?
+**Adds cursed loot worth up to three times the price. Carry it, and it may call the monsters to you.**
+
+On every level, about **one valuable in twenty is cursed**. It sells for at least double its normal price, but its curse is active for as long as someone carries it.
 
 Works in solo and multiplayer. **Only the host needs the mod**: every curse goes through the game's own networking, so players without it play normally. Players who also install it see the purple aura and know which curse they are holding.
 
