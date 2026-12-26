@@ -9,7 +9,7 @@ namespace CursedValuables
     /// Keyboard-driven test menu (arrows + Enter), so it never fights the game for the mouse.
     /// Disabled unless DevMenuEnabled is set; actions only run on the host.
     /// </summary>
-    internal sealed class DevMenu : MonoBehaviour
+    internal sealed partial class DevMenu : MonoBehaviour
     {
         private static string[] Actions => Lang.French ? ActionsFr : ActionsEn;
 
@@ -53,7 +53,7 @@ namespace CursedValuables
             if (!ModConfig.DevMenuEnabled.Value)
             {
                 _open = false;
-                if (CurseAura.DebugBright) CurseAura.DebugBright = false;
+                if (CurseAura.DebugBright && !DevCommand.HubInstalled) CurseAura.DebugBright = false;
                 return;
             }
 
@@ -126,7 +126,7 @@ namespace CursedValuables
             _statusTimer = 6f;
         }
 
-        private static readonly Color Accent = new Color(.78f, .57f, 1f);
+        internal static readonly Color Accent = new Color(.78f, .57f, 1f);
 
         private void OnGUI()
         {
